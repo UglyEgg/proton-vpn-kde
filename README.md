@@ -29,6 +29,7 @@
 | Fedora 45 x86_64 | [Download for Fedora 45](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Fedora-45-x86_64-install.tar.gz) |
 | Fedora 44 x86_64 | [Download for Fedora 44](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Fedora-44-x86_64-install.tar.gz) |
 | Ubuntu 26.04 amd64 | [Download for Ubuntu 26.04](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Ubuntu-26.04-amd64-install.tar.gz) |
+| Arch Linux x86_64 | [Download for Arch Linux](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Arch-Linux-x86_64-install.tar.gz) |
 
 Download the bundle for your system, extract it, and follow `INSTALL.txt`. The install command sets up Plasma VPN and both required overlays together.
 
