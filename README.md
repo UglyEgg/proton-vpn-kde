@@ -13,7 +13,7 @@
   <a href="https://github.com/uglyegg/proton-vpn-kde/actions/workflows/rpm.yml"><img alt="RPM package" src="https://github.com/uglyegg/proton-vpn-kde/actions/workflows/rpm.yml/badge.svg"></a>
   <a href="https://github.com/uglyegg/proton-vpn-kde/actions/workflows/deb.yml"><img alt="Ubuntu package" src="https://github.com/uglyegg/proton-vpn-kde/actions/workflows/deb.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg"></a>
-  <a href="docs/COMPATIBILITY.md"><img alt="Fedora 44" src="https://img.shields.io/badge/Fedora-44-51A2DA?logo=fedora&amp;logoColor=white"></a>
+  <a href="#download-and-install"><img alt="Fedora 44 and 45" src="https://img.shields.io/badge/Fedora-44%20%7C%2045-51A2DA?logo=fedora&amp;logoColor=white"></a>
   <a href="docs/COMPATIBILITY.md"><img alt="Ubuntu 26.04" src="https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&amp;logoColor=white"></a>
   <a href="docs/VISUAL-SYSTEM.md"><img alt="KDE Plasma 6" src="https://img.shields.io/badge/KDE%20Plasma-6-1D99F3?logo=kde&amp;logoColor=white"></a>
   <img alt="Public alpha" src="https://img.shields.io/badge/status-public%20alpha-orange.svg">
@@ -21,6 +21,18 @@
 
 > [!IMPORTANT]
 > Plasma VPN is independent community software, not developed, reviewed, sponsored, or endorsed by Proton AG. “Proton” and “Proton VPN” identify compatibility; their names and marks remain Proton's own.
+
+## Download and install
+
+| Your system | Plasma VPN 0.14.5 |
+| --- | --- |
+| Fedora 45 x86_64 | [Download for Fedora 45](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Fedora-45-x86_64-install.tar.gz) |
+| Fedora 44 x86_64 | [Download for Fedora 44](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Fedora-44-x86_64-install.tar.gz) |
+| Ubuntu 26.04 amd64 | [Download for Ubuntu 26.04](https://github.com/UglyEgg/proton-vpn-kde/releases/download/v0.14.5/Plasma-VPN-0.14.5-Ubuntu-26.04-amd64-install.tar.gz) |
+
+Download the bundle for your system, extract it, and follow `INSTALL.txt`. The install command sets up Plasma VPN and both required overlays together.
+
+[Individual packages and signed checksums](https://github.com/UglyEgg/proton-vpn-kde/releases/tag/v0.14.5) are listed under **Assets**. See [Compatibility](docs/COMPATIBILITY.md) for dependencies and validation details.
 
 Plasma VPN gives Proton's Linux networking stack a KDE home: a Kirigami Control Center, a lean resident agent, native notifications, KRunner actions, global shortcuts, and System Settings integration. It follows your Plasma theme and keeps the full interface on demand.
 
@@ -52,21 +64,6 @@ The project was started by a paying Proton subscriber since 2017 who wanted the 
 - No automatic community diagnostic uploads. Direct Proton support submission, crash reporting, and optional connection telemetry are disabled in community builds; required Proton service traffic is unchanged.
 
 See [Feature parity](docs/PARITY.md) for capability coverage and conditional features.
-
-## Try it
-
-Download the Fedora RPM or Ubuntu Debian package sets from [Releases](https://github.com/UglyEgg/proton-vpn-kde/releases/latest). Install the client and both required overlays together; the client package does not replace Proton-owned Python files outside package ownership.
-
-For Ubuntu, enable Proton's repository and run this from a directory containing one release's three binary packages. Select the daemon version paired with the Core overlay:
-
-```bash
-sudo apt install proton-vpn-daemon=0.13.8 \
-  ./python3-proton-keyring-linux_*_all.deb \
-  ./python3-proton-vpn-api-core_*_amd64.deb \
-  ./proton-vpn-kde_*_amd64.deb
-```
-
-[Compatibility](docs/COMPATIBILITY.md) lists exact versions, dependencies, and validation tiers. Fedora 44 is live-accepted; Ubuntu 26.04 amd64 with Plasma 6 is package-validated and still needs community field testing. Do not run the official and community frontends concurrently against the same Proton session.
 
 ## Engineering posture
 
