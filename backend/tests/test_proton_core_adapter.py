@@ -5537,9 +5537,9 @@ class ProtonCoreAdapterTests(unittest.IsolatedAsyncioTestCase):
         await adapter.initialize(Mock())
         intent = adapter._connection_intent_generation
         with patch.object(adapter._packet_capture, "stop", wraps=adapter._packet_capture.stop) as stop:
-            for call in (adapter.disconnect, adapter.stop_packet_capture):
+            for operation in (adapter.disconnect, adapter.stop_packet_capture):
                 with self.assertRaisesRegex(RuntimeError, "could not be dispatched"):
-                    await call(deadline=asyncio.get_running_loop().time() - 1)
+                    await operation(deadline=asyncio.get_running_loop().time() - 1)
         self.assertEqual(intent, adapter._connection_intent_generation)
         connector.disconnect.assert_not_awaited()
         stop.assert_not_awaited()
