@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Plasma VPN contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+pkgname=python-proton-keyring-linux-plasmavpn
+pkgver=0.2.3
+pkgrel=1
+pkgdesc='Proton Linux keyring with provider-neutral Secret Service and owner pinning'
+arch=('any')
+url='https://github.com/UglyEgg/proton-vpn-kde'
+license=('GPL-3.0-or-later')
+depends=('python>=3.14' 'python<3.15' 'python-jeepney' 'python-keyring' 'python-proton-core' 'python-secretstorage')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+checkdepends=('python-pytest')
+optdepends=('org.freedesktop.secrets: desktop-selected Secret Service provider')
+provides=("python-proton-keyring-linux=$pkgver" 'proton-keyring-secret-service-owner-pinned=1')
+conflicts=('python-proton-keyring-linux')
+source=("https://github.com/ProtonVPN/python-proton-keyring-linux/archive/refs/tags/v$pkgver.tar.gz"
+        '0001-provider-agnostic-secret-service.patch' '0002-avoid-missing-entry-traceback.patch'
+        '0003-pin-secret-service-provider.patch' '0004-recover-secret-service-provider-restart.patch')
+_src="python-proton-keyring-linux-$pkgver"
+sha256sums=(
+    '6ac94f08057973f16dc14f09a457a578ac1001b75793314bd5245f32fd40048c'
+    '03844746e787c5dc9db31e93558e58f1be6b41ee7072227f876d989bc08001a1'
+    'b5b2b1c6b0dcfe613ae47f18ae090b94d0cc27be2d8bf91beb6d0937d085c8f2'
+    '78ebae72a3e2b80bee5b8fbfbf3bc43b633f14190c2667dca39455d44fdbf928'
+    '7e2a1e6ae73a782cfd37b26491b284354f50f726fee6e3216bffc6dd403b3aa8'
+)
+
+prepare() {
+    cd "$_src"
+    local patch_name
+    for patch_name in "${source[@]:1}"; do
+        patch --batch --forward --fuzz=0 --no-backup-if-mismatch -p1 < "$srcdir/$patch_name"
+    done
+}
+
+build() {
+    cd "$_src"
+    python -m build --wheel --no-isolation
+}
+
+check() {
+    cd "$_src"
+    PYTHONPATH="$PWD" python -m pytest -o addopts='' -q
+}
+
+package() {
+    cd "$_src"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

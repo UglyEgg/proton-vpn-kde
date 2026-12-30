@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Plasma VPN contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+pkgname=python-proton-vpn-api-core-plasmavpn
+pkgver=6.1.1
+pkgrel=1
+pkgdesc='Arch Proton VPN API Core with the Plasma VPN integration overlay'
+arch=('x86_64')
+url='https://github.com/UglyEgg/proton-vpn-kde'
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc' 'libmnl' 'libnftnl' 'libnm' 'networkmanager-openvpn'
+         'python>=3.14' 'python<3.15' 'python-cairo' 'python-cryptography'
+         'python-dbus-fast' 'python-distro' 'python-fido2' 'python-gobject'
+         'python-jinja' 'python-packaging' 'python-proton-core' 'python-pynacl'
+         'python-sentry_sdk')
+optdepends=('polkit: administrator authorization to disable another user’s kill switch')
+provides=("python-proton-vpn-api-core=$pkgver" 'proton-vpn-api-core-plasma-protun-secret=1')
+conflicts=('python-proton-vpn-api-core' 'python-proton-vpn-local-agent')
+options=('!strip' '!debug' '!purge' '!zipman' '!lto')
+_vendor="python-proton-vpn-api-core-$pkgver-1-x86_64.pkg.tar.zst"
+_site='usr/lib/python3.14/site-packages'
+source=("https://archive.archlinux.org/repos/2026/11/19/extra/os/x86_64/$_vendor"
+        '0001-share-repeated-server-list-strings.patch'
+        '0002-avoid-deprecated-fido2-capability-query.patch'
+        '0003-explicitly-activate-protection-profiles.patch'
+        '0004-ignore-empty-initial-route-monitor-event.patch'
+        'rebuild_overlay.py' 'test_killswitch_activation.py' 'test_killswitch_route_monitor.py')
+noextract=("$_vendor")
+sha256sums=(
+    'b523245e8b54cdf9d53a69f95659fe58c874ab0b28e5fb2aff31cffdfa433f7c'
+    '008b3f9240d71222af73f088bead229754cb7433005b04e07562e4f7c873884c'
+    'e85a7febb5bdbf3f86300eb97bc3dd3825a18f18a40e16b0723dc8da1c1ef8bf'
+    '86ed11b0b3d391265873d16152314e9367c1d83dd46df479bf97d1772ce89d8d'
+    'dcf84087c62405a017648c30c85d2a6e804045afbb6294dac4417792911026d6'
+    'cc06e600f90591a9f06be04155aa38681c4dde33cbd1dc38d9489164a8c40d64'
+    'f97908279a98fc7e4eb99109bde4ed890d33d16e2e3d95426bd8f29198143a05'
+    'd01e440fb691b2555cc07d663d9eabde1b4ee20ea6e33cc95bf27438366e5964'
+)
+
+prepare() {
+    mkdir -p vendor
+    bsdtar -xf "$_vendor" -C vendor usr
+    local patch_name
+    for patch_name in "${source[@]:1:4}"; do
+        sed 's@/usr/lib64/python3.14/@/usr/lib/python3.14/@g' "$patch_name" |
+            patch --batch --forward --fuzz=0 --no-backup-if-mismatch -d vendor -p1
+    done
+}
+
+build() {
+    # Replace bytecode only for patched sources; leave the native payload intact.
+    python - "vendor/$_site" "/$_site" <<'PY'
+from pathlib import Path
+import py_compile
+import sys
+
+root, installed = map(Path, sys.argv[1:])
+files = (
+    "proton/vpn/core/api.py",
+    "proton/vpn/core/cache_handler.py",
+    "proton/vpn/session/servers/logicals.py",
+    "proton/vpn/session/servers/server_list_fetcher.py",
+    "proton/vpn/backend/networkmanager/killswitch/wireguard/nmclient.py",
+    "proton/vpn/backend/networkmanager/killswitch/wireguard/killswitch_connection_handler.py",
+)
+for relative in files:
+    path = root / relative
+    cache = path.parent / "__pycache__"
+    for bytecode in cache.glob(f"{path.stem}.cpython-314*.pyc"):
+        bytecode.unlink()
+    for optimization in (0, 1, 2):
+        py_compile.compile(
+            str(path), dfile=str(installed / relative), doraise=True,
+            optimize=optimization, invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH,
+        )
+PY
+}
+
+check() {
+    # The RPM verifier shares the behavioral assertions; Core 6 constructs
+    # settings with from_dict rather than the older default factory.
+    sed 's/Settings.default(0)/Settings.from_dict({})/' rebuild_overlay.py > arch_behavior.py
+    PYTHONDONTWRITEBYTECODE=1 python -c \
+        'from pathlib import Path; from arch_behavior import verify_behavior; verify_behavior(Path("vendor"), "usr/lib/python3.14/site-packages")'
+    local wg="$srcdir/vendor/$_site/proton/vpn/backend/networkmanager/killswitch/wireguard"
+    python test_killswitch_activation.py --module "$wg/nmclient.py"
+    python test_killswitch_route_monitor.py --module "$wg/killswitch_connection_handler.py"
+}
+
+package() {
+    cp -a --no-preserve=ownership vendor/usr "$pkgdir/"
+}

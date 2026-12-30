@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Plasma VPN contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+pkgname=proton-vpn-kde
+pkgver=0.14.5
+pkgrel=1
+pkgdesc='Plasma VPN, a community KDE frontend compatible with Proton VPN'
+arch=('x86_64')
+url='https://github.com/UglyEgg/proton-vpn-kde'
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc' 'libstdc++' 'iproute2' 'kconfig' 'kcoreaddons' 'kglobalaccel'
+         'kcmutils' 'kirigami' 'knotifications' 'krunner' 'kservice'
+         'kstatusnotifieritem' 'networkmanager' 'openssl' 'python'
+         'python-cryptography>=50.0.0' 'python-dbus-fast' 'python-fido2'
+         'proton-vpn-api-core-plasma-protun-secret>=1'
+         'proton-keyring-secret-service-owner-pinned>=1'
+         'proton-vpn-daemon=0.14.1' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'systemd')
+optdepends=('breeze: Plasma styling and icon theme'
+            'plasma-integration: native Qt styling'
+            'systemsettings: VPN settings module')
+makedepends=('cmake' 'extra-cmake-modules' 'ninja' 'qt6-tools')
+checkdepends=('breeze' 'desktop-file-utils' 'mypy' 'plasma-integration'
+              'python-coverage' 'ripgrep')
+options=('!debug')
+_commit=8f26bccc2e5773fcfcc40a5224f46dbc46cd0c92
+_epoch=1794335577
+source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/UglyEgg/proton-vpn-kde/tar.gz/$_commit")
+sha256sums=('da0a8039316b7df9d8a19cc59e2aaee84713d1a0b97e22e7cb0fe9cfca3f076c')
+
+build() {
+    # Keep cached QML tied to the exact source revision.
+    export SOURCE_DATE_EPOCH=$_epoch
+    cmake -S "$pkgname-$_commit" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBEXECDIR=lib -DKDE_INSTALL_LIBEXECDIR=lib \
+        -DBUILD_TESTING=ON \
+        -DPROTON_VPN_KDE_ENABLE_SUPPORT_REPORT_SUBMISSION=OFF \
+        -DPROTON_VPN_KDE_ENABLE_CRASH_REPORT_SUBMISSION=OFF \
+        -DPROTON_VPN_KDE_ENABLE_TELEMETRY=OFF
+    cmake --build build
+}
+
+check() {
+    (cd "$pkgname-$_commit" && scripts/check-python-analysis.sh)
+    ctest --test-dir build --output-on-failure
+    desktop-file-validate build/proton-vpn-kde.desktop
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    cd "$pkgname-$_commit"
+    local docdir="$pkgdir/usr/share/doc/$pkgname"
+    install -Dm644 -t "$docdir" README.md CHANGELOG.md SECURITY.md SUPPORT.md THIRD_PARTY_NOTICES.md
+    cp -r docs "$docdir/"
+    printf '%s\n' "$_commit" >"$docdir/SOURCE_COMMIT"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
