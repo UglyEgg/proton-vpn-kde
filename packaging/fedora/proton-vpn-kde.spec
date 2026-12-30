@@ -56,6 +56,9 @@ Requires:       python3-proton-vpn-api-core >= 5.8.3-2.plasmavpn1
 Requires:       python3-proton-keyring-linux >= 0.2.3-10.plasmavpn1
 Requires:       proton-vpn-api-core-plasma-protun-secret >= 1
 Requires:       proton-keyring-secret-service-owner-pinned >= 1
+%if 0%{?fedora} == 45
+Requires:       proton-vpn-daemon = 0.13.8
+%endif
 Requires:       qt6-qtdeclarative
 
 %description

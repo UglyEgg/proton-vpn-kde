@@ -77,6 +77,7 @@ while IFS= read -r path; do
         qml/*)
             ;;
         .github/workflows/deb.yml|debian/*|packaging/debian/*|packaging/arch/*|\
+        packaging/fedora/bundle-fedora45.sh|\
         scripts/check-static-analysis.sh|\
         scripts/create-release-artifact-manifest.py|\
         tests/xdg/menus/applications.menu)
@@ -250,7 +251,7 @@ fi
 # negative controls and isolated transactions pass; no runtime or Core payload
 # changes. The shared metadata checker also changes the Fedora packaging seal.
 assert_diff_hash \
-    "fb3972bc98a9f643f974f1045c388db937191a0e7e0fefefab8813fa2ce706dd" \
+    "523d728b0ca2c287d2047a703bca28fdde68f9e4c8b23e27bec340843b01b916" \
     "build-system" CMakeLists.txt
 assert_diff_hash \
     "1d259cc2b1dd1d08025f69c3aa622a122079a24ea761545e42ac37915e79e260" \
@@ -303,8 +304,14 @@ assert_diff_hash \
     data/dbus/quest.entropy.PlasmaVPN.Backend1.xml \
     backend/proton_vpn_kde_backend/dbus_contract.py src/DbusContract.h
 assert_diff_hash \
-    "58ae13eab0a5dd44ef798ac7d92228f8442ca82fc3bd38d9d7f2f3879771ad4c" \
+    "488d3e1d64f9951748f7135eac59e5297a126c96f9673ced3dfb565783a34975" \
     "Fedora metadata" packaging/fedora/proton-vpn-kde.spec
+assert_diff_hash \
+    "0c0d74a2cdd7eb3c46813762ae618536bc6fdbcf9790b1b09a946b2a0567a85c" \
+    "Fedora 45 bundle" packaging/fedora/bundle-fedora45.sh
+assert_diff_hash \
+    "0063ac1fa712c7c48d377a7876c996904867dfe38e361bf8d21f0b72ecce1c6d" \
+    "Fedora QML diagnostics harness" scripts/smoke-qml-diagnostics.sh
 assert_diff_hash \
     "ed9fc06f2491cbe3457a0aef6fd7c5de888a34240df33004f630d782cf3f2c76" \
     "RPM test dependencies" .github/workflows/rpm.yml \

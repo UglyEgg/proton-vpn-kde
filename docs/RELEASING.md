@@ -168,6 +168,11 @@ supported matrix in [Compatibility](COMPATIBILITY.md).
 
 ## 5. Sign, publish, and verify
 
+List one install bundle per supported distribution target in the release notes
+and OpenDesktop Files tab. Keep individual packages and verification artifacts
+under GitHub release assets. Use the [Fedora 45 bundle procedure](../packaging/fedora/README.md#fedora-45-install-bundle)
+for its signed RPM set.
+
 1. Confirm review, package, UAT, soak, and metadata gates.
 2. Create/verify signed tag `vVERSION`; rebuild from it and compare unsigned
    outputs with the accepted artifacts.

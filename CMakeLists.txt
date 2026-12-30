@@ -408,7 +408,11 @@ if(BUILD_TESTING)
         src "${CMAKE_CURRENT_BINARY_DIR}")
     target_compile_options(native-startup-probe PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>)
+    # LTO can resolve the calls before the linker applies --wrap.
+    target_compile_options(native-startup-probe PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang>:-fno-lto>)
     target_link_options(native-startup-probe PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang>:-fno-lto>
         "-Wl,--wrap=execv" "-Wl,--wrap=unsetenv")
     add_test(NAME native-startup-tests
         COMMAND "${Python3_EXECUTABLE}"

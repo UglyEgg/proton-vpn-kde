@@ -1,6 +1,6 @@
 # Fedora packaging
 
-Fedora 44/Plasma 6 is the live-accepted target. The client neither conflicts
+Fedora 44 and Fedora 45 have passed Plasma desktop acceptance. The client neither conflicts
 with nor obsoletes Proton's GTK client, but concurrent frontends against one
 session are unsupported. Exact component floors and validation tiers belong
 in [Compatibility](../../docs/COMPATIBILITY.md).
@@ -56,6 +56,19 @@ The spec fixes libexec layout and requires Mypy, backend coverage, and CTest in
 Resource timestamps derive from the normalized `.source-commit` epoch, not the
 day-resolution RPM changelog. This preserves reproducibility and same-day QML
 cache invalidation.
+
+### Fedora 45 install bundle
+
+Build the client and both overlays in a Fedora 45 build root. The qualified
+0.14.5 set uses Python 3.15 and Proton VPN daemon 0.13.8. Validate the matching
+dependencies and the RPM checks in that root. RPM CI currently builds Fedora 44.
+
+After signing the three binary RPMs, run
+`packaging/fedora/bundle-fedora45.sh OUTPUT_DIR RELEASE_PUBLIC_KEY CLIENT_RPM CORE_RPM KEYRING_RPM`.
+Use the trusted release public key. The builder verifies all three signatures
+in a temporary RPM keyring and writes one deterministic install archive with
+the release key, checksums, and `INSTALL.txt`. Verify the archive from a clean
+extraction before publication.
 
 ## Installed integration
 
