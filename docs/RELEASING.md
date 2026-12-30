@@ -76,6 +76,55 @@ The API-Core builder verifies the manifest-pinned vendor package. Its
 [reconstruction contract](../packaging/debian/api-core-overlay/README.md) is not
 a source rebuild of compiled Protun.
 
+For an Arch x86_64 candidate, stage the [PKGBUILDs](../packaging/arch) in a clean
+Arch build environment using the 2026-11-19 Arch Linux Archive snapshot. Build
+the two overlays as an unprivileged user, then make their packages available to
+the client build.
+
+```bash
+packaging/arch/stage.sh "$PWD/build-arch"
+(cd build-arch/api-core && makepkg --syncdeps --cleanbuild)
+(cd build-arch/keyring && makepkg --syncdeps --cleanbuild)
+sudo pacman -U \
+  build-arch/api-core/python-proton-vpn-api-core-plasmavpn-6.1.1-1-x86_64.pkg.tar.zst \
+  build-arch/keyring/python-proton-keyring-linux-plasmavpn-0.2.3-1-any.pkg.tar.zst
+(cd build-arch/client && makepkg --syncdeps --cleanbuild)
+```
+
+The Core overlay takes the hash-pinned Arch 6.1.1 package, preserves its native
+payload, and regenerates bytecode for the patched Python files only. Both
+overlays declare versioned capabilities and conflict with their stock packages.
+The client pins daemon 0.14.1. Qualify new Core, daemon, or Python ABI versions
+before upgrading the package set. Do not bypass dependency checks.
+Use the desktop's selected Secret Service provider. The keyring overlay does
+not install one automatically.
+
+Validate install in a single Pacman transaction using the client and both
+overlay binaries. Check that Pacman rejects stock Core replacement and removal
+of a required dependency while the client is installed. Exercise upgrade with
+the client and tray stopped, then test client-only and full-stack removal.
+Check installed systemd and D-Bus files, run the offline demo, and test
+oo7 in a private session. Use a synthetic package revision to qualify
+Pacman’s upgrade path. In a booted Plasma session, verify ordinary sign-in,
+connect, disconnect, and saved-session restoration using the desktop’s
+Secret Service. The v0.14.5 candidate passed those checks with Plasma 6.8.3
+and oo7 0.7.1.
+
+Create one install archive from the three qualified binary packages:
+
+```bash
+packaging/arch/bundle.sh "$PWD/dist" \
+  build-arch/client/proton-vpn-kde-0.14.5-1-x86_64.pkg.tar.zst \
+  build-arch/api-core/python-proton-vpn-api-core-plasmavpn-6.1.1-1-x86_64.pkg.tar.zst \
+  build-arch/keyring/python-proton-keyring-linux-plasmavpn-0.2.3-1-any.pkg.tar.zst
+```
+
+The archive includes `INSTALL.txt`, `SHA256SUMS`, and any detached signatures
+provided alongside all three input packages. The install command
+uses one Pacman transaction. Daemon 0.14.1 must already be installed or
+resolvable from the system’s configured Arch repositories. Validate the
+archive from a clean extraction on the matching snapshot.
+
 Pull requests build and inspect one client/keyring/Core package set without
 duplicate feature-branch runs. Tag/manual release workflows repeat Fedora
 client and Core builds in clean roots, require identical RPM/SRPM outputs, and
