@@ -260,7 +260,7 @@ assert_diff_hash \
     "backend metadata" \
     backend/pyproject.toml backend/proton_vpn_kde_backend/__init__.py
 assert_diff_hash \
-    "aee189828cb78a22e2474f558f752c613e58601a9caed9c01162273eb77ebb73" \
+    "b1ef68abccdbaed82c6061cc76235d59ab02aa74c5d9a117af52e6fccef59e99" \
     "backend ownership and recovery" \
     backend/proton_vpn_kde_backend backend/tests \
     data/snapshot-schema-v2.json data/snapshot-schema-v2.json.license \
