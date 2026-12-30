@@ -76,7 +76,7 @@ while IFS= read -r path; do
         packaging/fedora/README.md|packaging/fedora/api-core-overlay/README.md|\
         qml/*)
             ;;
-        .github/workflows/deb.yml|debian/*|packaging/debian/*|\
+        .github/workflows/deb.yml|debian/*|packaging/debian/*|packaging/arch/*|\
         scripts/check-static-analysis.sh|\
         scripts/create-release-artifact-manifest.py|\
         tests/xdg/menus/applications.menu)
@@ -342,6 +342,10 @@ assert_diff_hash \
     scripts/check-static-analysis.sh \
     scripts/create-release-artifact-manifest.py \
     tests/xdg/menus/applications.menu
+
+assert_diff_hash \
+    "5aab027ec4fc99e7f409c809ad7b1f98280fcd97096c461bc3c0270c159919c8" \
+    "Arch packaging" packaging/arch
 
 # Empty hashes explicitly prohibit post-0.13.0 changes in these scopes.
 assert_diff_hash \
