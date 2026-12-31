@@ -236,8 +236,12 @@ if [[ $# -eq 2 ]]; then
     fi
 fi
 
-rpmkeys --checksig "$package_path"
+rpm_verify=(--checksig)
+if [[ ${PLASMA_VPN_UNSIGNED_RPM_BUILD:-0} == 1 ]]; then
+    rpm_verify+=(--nosignature)
+fi
+rpmkeys "${rpm_verify[@]}" "$package_path"
 if [[ $# -eq 2 ]]; then
-    rpmkeys --checksig "$source_package_path"
+    rpmkeys "${rpm_verify[@]}" "$source_package_path"
 fi
 echo "RPM artifact checks passed: $package_path"

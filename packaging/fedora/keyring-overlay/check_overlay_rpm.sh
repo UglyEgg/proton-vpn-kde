@@ -75,5 +75,9 @@ cmp --silent "$manifest" \
 cmp --silent "$manifest.license" \
     "$extract_dir/usr/share/doc/python3-proton-keyring-linux/overlay-manifest.json.license"
 
-rpmkeys --checksig "$package_path"
+rpm_verify=(--checksig)
+if [[ ${PLASMA_VPN_UNSIGNED_RPM_BUILD:-0} == 1 ]]; then
+    rpm_verify+=(--nosignature)
+fi
+rpmkeys "${rpm_verify[@]}" "$package_path"
 echo "Keyring overlay RPM checks passed: $package_path"
