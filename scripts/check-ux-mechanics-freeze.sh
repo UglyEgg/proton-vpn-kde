@@ -77,6 +77,8 @@ while IFS= read -r path; do
         qml/*)
             ;;
         .github/workflows/deb.yml|debian/*|packaging/debian/*|packaging/arch/*|\
+        .github/workflows/fedora45-bundle.yml|packaging/fedora/fedora45/*|\
+        scripts/check-source-rpm-content.sh|\
         packaging/fedora/bundle-fedora45.sh|\
         scripts/check-static-analysis.sh|\
         scripts/create-release-artifact-manifest.py|\
@@ -294,7 +296,7 @@ assert_diff_hash \
     scripts/check-patch-whitespace.py \
     scripts/check-core-compatibility.sh scripts/check-core-contract.py
 assert_diff_hash \
-    "e69fb4016f78e8322eb9cdda52db969637b5c1f3d7d051ae5dbe200a4f6f202d" \
+    "9df5efc8e58b6f422a040ed0e986fa022b5d82552a1d2ddb41fc14a566ee5710" \
     "finite process-stop packaging" \
     data/proton-vpn-kde-backend.service.in \
     scripts/check-rpm-artifact.sh scripts/smoke-staged-install.sh
@@ -309,6 +311,10 @@ assert_diff_hash \
 assert_diff_hash \
     "0c0d74a2cdd7eb3c46813762ae618536bc6fdbcf9790b1b09a946b2a0567a85c" \
     "Fedora 45 bundle" packaging/fedora/bundle-fedora45.sh
+assert_diff_hash \
+    "09ef7589b78af918fc3779935ebb435e39bd8739b87e68ab9bc4f2ed91d6b623" \
+    "Fedora 45 manual workflow" .github/workflows/fedora45-bundle.yml \
+    packaging/fedora/fedora45 scripts/check-source-rpm-content.sh
 assert_diff_hash \
     "0063ac1fa712c7c48d377a7876c996904867dfe38e361bf8d21f0b72ecce1c6d" \
     "Fedora QML diagnostics harness" scripts/smoke-qml-diagnostics.sh
@@ -328,7 +334,7 @@ assert_diff_hash \
     "QML presentation" qml
 
 assert_diff_hash \
-    "aafbc39d8c4870e6e988b9c20c5219b88594e53d58fd6a1c6bc50d1644ab46ce" \
+    "ea3438f718ad76fa0bb5884e015d444faa3fb532c1d8f5f34a2958d30c930cb4" \
     "licensing and upstream provenance" \
     .editorconfig .gitattributes .gitignore \
     backend/proton-vpn-kde-backend.in \

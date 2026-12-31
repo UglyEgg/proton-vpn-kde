@@ -70,6 +70,28 @@ in a temporary RPM keyring and writes one deterministic install archive with
 the release key, checksums, and `INSTALL.txt`. Verify the archive from a clean
 extraction before publication.
 
+#### GitHub Actions
+
+Set up the [`fedora45-signing` environment](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+with deployment limited to the `main` branch and a required reviewer. Add two
+environment secrets:
+
+- `FEDORA45_SIGNING_SUBKEY` contains the armored secret export of one
+  dedicated signing subkey under the published release key, with only a stub
+  for the primary secret. Keep the primary secret key offline.
+- `FEDORA45_SIGNING_PASSPHRASE` contains that subkey's passphrase.
+
+Run **Actions → Fedora 45 signed bundle → Run workflow** on `main`. The
+first job builds and checks all three RPMs without signing credentials.
+Approve the environment job to sign those exact binaries. It checks the
+client source commit, pins the release key's primary fingerprint, compares
+two archives built from the same signed inputs, then verifies the extracted
+checksums and RPM signatures. Download the single `*-install.tar.gz` from
+the signed workflow artifact.
+
+This workflow runs only on manual dispatch. Publishing the bundle is a
+separate step.
+
 ## Installed integration
 
 The payload includes Control Center/agent/backend launchers, matching user units

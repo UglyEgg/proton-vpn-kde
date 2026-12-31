@@ -53,5 +53,9 @@ for mapping in "$@"; do
     }
 done
 
-rpmkeys --checksig "$source_rpm"
+rpm_verify=(--checksig)
+if [[ ${PLASMA_VPN_UNSIGNED_RPM_BUILD:-0} == 1 ]]; then
+    rpm_verify+=(--nosignature)
+fi
+rpmkeys "${rpm_verify[@]}" "$source_rpm"
 echo "Source RPM content checks passed: $source_rpm"

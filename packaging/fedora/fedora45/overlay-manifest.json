@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 3,
+  "publicUpstream": {
+    "repository": "https://github.com/ProtonVPN/python-proton-vpn-api-core.git",
+    "latestVerifiedTag": "v5.8.7",
+    "commit": "1b6dcda24566568437d423c095c14e0aa9d71ec6",
+    "verifiedOn": "2026-10-15"
+  },
+  "vendor": {
+    "version": "5.8.11",
+    "publicSourceTag": null,
+    "nevra": "python3-proton-vpn-api-core-5.8.11-1.fc45.x86_64",
+    "sourceRpm": "python3-proton-vpn-api-core-5.8.11-1.fc45.src.rpm",
+    "rpmFilename": "python3-proton-vpn-api-core-5.8.11-1.fc45.x86_64.rpm",
+    "rpmRepositoryUrl": "https://repo.protonvpn.com/fedora-45-stable",
+    "rpmUrl": "https://repo.protonvpn.com/fedora-45-stable/python3-proton-vpn-api-core/python3-proton-vpn-api-core-5.8.11-1.fc45.x86_64.rpm",
+    "rpmSha256": "6ee5589fa292bc26700828075ddb4f58cc8b43a5c1ea326ecc9cab1f27635325",
+    "headerSha256": "d1eaab507293780758ada5fb09c4a0c45a91259909c52ccae3f50ce666c52cc9",
+    "payloadSha256": "4cfb22fb26308cca48d0758a03b9a8b00f95c612008aacb89227f9f96c16e2b4",
+    "rsaHeader": "RSA/SHA512, Mon Oct 19 08:59:25 2026, Key ID d59ce240eb3ee0b0",
+    "signingKey": {
+      "filename": "protonvpn-fedora-45-public-key.asc",
+      "url": "https://repo.protonvpn.com/fedora-45-stable/public_key.asc",
+      "sha256": "4730a164d5d2691ba9cb77347983dad0f24448127c37ea4e772d62a435323e52",
+      "fingerprint": "D3AA11B3B1BFB96DF3CA26A2D59CE240EB3EE0B0"
+    }
+  },
+  "overlay": {
+    "packageName": "python3-proton-vpn-api-core",
+    "nevra": "python3-proton-vpn-api-core-5.8.11-1.plasmavpn1.fc45.x86_64",
+    "downstreamVendor": "Plasma VPN contributors",
+    "capability": "proton-vpn-api-core-plasma-protun-secret = 1",
+    "pythonCacheTag": "cpython-315",
+    "representationOnly": false,
+    "patches": [
+      {
+        "file": "0001-share-repeated-server-list-strings.patch",
+        "sha256": "9aaa0dc7f9348047e0095ff91170fe646007b5b8b37efaf568f69491654c1d7a",
+        "upstreamCommit": "9248915988b290ef83c86af38cad523948c9019d",
+        "upstreamPatchSha256": "2d14e55453425a6568295c4353771f97e983faff2986e8fb524c37b571b1c3d1"
+      },
+      {
+        "file": "0002-avoid-deprecated-fido2-capability-query.patch",
+        "sha256": "1ccaf3a6cd9773dde5d57f7dff0a55a9678d88e07d0c02ab082249ac7fdd9355",
+        "upstreamCommit": "f39782e411d629694eab174b4b04adc86765d7d8",
+        "upstreamPatchSha256": "c9b9b47b7f50a2cb38f36986c2baa413b7a50b3813d85ef67a4518d2a646d07a"
+      },
+      {
+        "file": "0003-explicitly-activate-protection-profiles.patch",
+        "sha256": "583027a365ac5fdfb4cd1a9dc1f1ab529e7032cd917fa1ea8eb389062f3e1594",
+        "provenance": "local",
+        "rationale": "Reuse validated protection profiles and explicitly activate them after manual device disconnect"
+      },
+      {
+        "file": "0004-ignore-empty-initial-route-monitor-event.patch",
+        "sha256": "eee8a705d2d7a9906b564e2db95f05f8d3bcbf3e5d80746eae7f82a517b67db3",
+        "provenance": "local",
+        "rationale": "Ignore unowned server addresses during route-monitor subscription and teardown; still required by adversarial callback fixtures on vendor Core 5.8.11"
+      }
+    ],
+    "derivedBytecode": [
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/core/cache_handler.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/cache_handler.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/core/cache_handler.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/cache_handler.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/cache_handler.cpython-315.pyc"
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/core/api.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/api.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/core/api.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/api.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/api.cpython-315.pyc"
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/logicals.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/logicals.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/logicals.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/logicals.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/logicals.cpython-315.pyc"
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/server_list_fetcher.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/server_list_fetcher.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/server_list_fetcher.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/server_list_fetcher.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/server_list_fetcher.cpython-315.pyc"
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/nmclient.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/nmclient.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/nmclient.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/nmclient.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/nmclient.cpython-315.pyc"
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/killswitch_connection_handler.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/killswitch_connection_handler.cpython-315.pyc",
+        "optimization": 0
+      },
+      {
+        "source": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/killswitch_connection_handler.py",
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/killswitch_connection_handler.cpython-315.opt-1.pyc",
+        "optimization": 1,
+        "hardlinkTo": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/killswitch_connection_handler.cpython-315.pyc"
+      }
+    ],
+    "modifiedFiles": [
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/killswitch_connection_handler.cpython-315.opt-1.pyc",
+        "vendorSha256": "2157819148faafc355f3fd1cc71db40a7619bb9c3c0107b8a6433af2d47a9963",
+        "overlaySha256": "dff9754e9aeb516ed1f3ccc3f0cead76c74ba2fb63c44aa7603625510b3c16ff"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/killswitch_connection_handler.cpython-315.pyc",
+        "vendorSha256": "2157819148faafc355f3fd1cc71db40a7619bb9c3c0107b8a6433af2d47a9963",
+        "overlaySha256": "dff9754e9aeb516ed1f3ccc3f0cead76c74ba2fb63c44aa7603625510b3c16ff"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/killswitch_connection_handler.py",
+        "vendorSha256": "12e9c7a62dedb80c55e3c176bf812bd8ffedd32933168c26d2726da2522ece81",
+        "overlaySha256": "893fe8bd655f7a628b76067500fbe1f6dbfaf8177cf9a40813a31a911371bb52"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/nmclient.cpython-315.opt-1.pyc",
+        "vendorSha256": "0ce9661b6514e0331ab6f1d85d31b9f9b3dac7d99b35cbbd7ba3cd7497caaba9",
+        "overlaySha256": "82d5f3f2acb83e80c9b486416dff471f051681642efe9a885feec86257b00a9f"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/__pycache__/nmclient.cpython-315.pyc",
+        "vendorSha256": "0ce9661b6514e0331ab6f1d85d31b9f9b3dac7d99b35cbbd7ba3cd7497caaba9",
+        "overlaySha256": "82d5f3f2acb83e80c9b486416dff471f051681642efe9a885feec86257b00a9f"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/backend/networkmanager/killswitch/wireguard/nmclient.py",
+        "vendorSha256": "c9617cbf6fa06ac28b5c31d4c92edc0f27fa000de5e12459063720c883297314",
+        "overlaySha256": "9e753c8805b47d0476bc7b4a722c4dc4d4884b4cb29e23d359e92aa018dc33fa"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/api.cpython-315.opt-1.pyc",
+        "vendorSha256": "435ae6d5364af38f78aaf742f75ae2bd017ccd91d42f20d70d21fb9eb8c3e276",
+        "overlaySha256": "d4b30198f1df298f3681e0a0a357c4d543ad9abb0cdae32b3de774bccc06e5b6"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/api.cpython-315.pyc",
+        "vendorSha256": "435ae6d5364af38f78aaf742f75ae2bd017ccd91d42f20d70d21fb9eb8c3e276",
+        "overlaySha256": "d4b30198f1df298f3681e0a0a357c4d543ad9abb0cdae32b3de774bccc06e5b6"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/cache_handler.cpython-315.opt-1.pyc",
+        "vendorSha256": "4f7b2916a0fa2f54f1ebf9a1e6ae47c3d9e816f0bf5499936349ecc3b7617a9b",
+        "overlaySha256": "a56d0133b080d5520ec012af6a2e4e8ae7f6638c27a937477e0faca33b67fcf2"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/__pycache__/cache_handler.cpython-315.pyc",
+        "vendorSha256": "4f7b2916a0fa2f54f1ebf9a1e6ae47c3d9e816f0bf5499936349ecc3b7617a9b",
+        "overlaySha256": "a56d0133b080d5520ec012af6a2e4e8ae7f6638c27a937477e0faca33b67fcf2"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/api.py",
+        "vendorSha256": "91818843288024a925a130a2370e6fb625271bd9e21c7c3430981e2b7fb141b0",
+        "overlaySha256": "aa2c46e627999ad88b5276a020f5085f5286a7cd9080c81a7d27836960d18e4b"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/core/cache_handler.py",
+        "vendorSha256": "c8c0d79585efb5abad8c777cc4ecf8d0122fbab45093e57bb3a8c5c6f7d431a3",
+        "overlaySha256": "89de10bc949948f9d58b006d01f8285c087a367e47447549ace2bb51c837d5bc"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/logicals.cpython-315.opt-1.pyc",
+        "vendorSha256": "94eab7e5d3c1bbb1983455af4a025918fe5e703f3ca23bb0e0708f3480618ebb",
+        "overlaySha256": "2283a96e570d730407c81500b3faac44e595880b72fca40877200fbea0ccb345"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/logicals.cpython-315.pyc",
+        "vendorSha256": "94eab7e5d3c1bbb1983455af4a025918fe5e703f3ca23bb0e0708f3480618ebb",
+        "overlaySha256": "2283a96e570d730407c81500b3faac44e595880b72fca40877200fbea0ccb345"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/server_list_fetcher.cpython-315.opt-1.pyc",
+        "vendorSha256": "b31f30fa33f95b9fb0fea5c75b8a6335c0412ac7343fd083749ff0d04be61709",
+        "overlaySha256": "2d5a3a130feda107757e30c19d6b7eb1735e78d1798c9da7424df0d54b8f340b"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/__pycache__/server_list_fetcher.cpython-315.pyc",
+        "vendorSha256": "b31f30fa33f95b9fb0fea5c75b8a6335c0412ac7343fd083749ff0d04be61709",
+        "overlaySha256": "2d5a3a130feda107757e30c19d6b7eb1735e78d1798c9da7424df0d54b8f340b"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/logicals.py",
+        "vendorSha256": "11347774a76031cc8b6c3c6eb690a48cb5145acf1b7c966ca4e59714fb5bc8d9",
+        "overlaySha256": "f0a769407ecf7471fd15e97b95bbe73c04c443405343e8d41f7af67ccc13fb74"
+      },
+      {
+        "path": "usr/lib64/python3.15/site-packages/proton/vpn/session/servers/server_list_fetcher.py",
+        "vendorSha256": "6061761ffd0a20cc77f43531d36b3b073ee94ab810f96dbc66044a3a0d1d8531",
+        "overlaySha256": "4874750df221504de9cef3892ce9d0fc0673d1b815e6815db653d1402ccf12da"
+      }
+    ],
+    "capabilitySource": {
+      "kind": "vendor",
+      "minimumVersion": "5.8.2",
+      "evidence": "Proton 5.8.2 stores the Protun private key in its existing unsaved NetworkManager profile with system-owned secret flags"
+    }
+  }
+}

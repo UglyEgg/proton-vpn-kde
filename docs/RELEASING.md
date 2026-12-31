@@ -170,7 +170,7 @@ supported matrix in [Compatibility](COMPATIBILITY.md).
 
 List one install bundle per supported distribution target in the release notes
 and OpenDesktop Files tab. Keep individual packages and verification artifacts
-under GitHub release assets. Use the [Fedora 45 bundle procedure](../packaging/fedora/README.md#fedora-45-install-bundle)
+under GitHub release assets. Run the [manual Fedora 45 bundle workflow](../packaging/fedora/README.md#github-actions)
 for its signed RPM set.
 
 1. Confirm review, package, UAT, soak, and metadata gates.

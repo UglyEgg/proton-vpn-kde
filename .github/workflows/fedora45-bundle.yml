@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 Plasma VPN contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Fedora 45 signed bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fedora45-signed-bundle
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    container: fedora:45
+    timeout-minutes: 45
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Install build dependencies
+        run: |
+          dnf install -y \
+            cmake cpio curl dbus-daemon desktop-file-utils diffutils \
+            extra-cmake-modules gcc-c++ git glib2 gnupg2 ninja-build openssl-devel \
+            NetworkManager-libnm patch plasma-breeze-common plasma-integration \
+            pyproject-rpm-macros python3-coverage python3-cryptography \
+            python3-dbus-fast python3-devel python3-distro python3-fido2 \
+            python3-gobject python3-jinja2 python3-keyring python3-mypy \
+            python3-packaging python3-pip python3-pytest python3-pyxdg python3-pynacl \
+            python3-secretstorage python3-sentry-sdk python3-setuptools python3-wheel procps-ng \
+            ripgrep rpm-build shadow-utils systemd-rpm-macros \
+            kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kglobalaccel-devel \
+            kf6-kcmutils-devel kf6-knotifications-devel kf6-krunner-devel \
+            kf6-kservice-devel kf6-kstatusnotifieritem-devel \
+            qt6-qtbase-devel qt6-qtdeclarative-devel qt6-linguist tar gzip
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Proton Core build dependency
+        run: |
+          manifest=packaging/fedora/fedora45/overlay-manifest.json
+          read -r repository key_url key_hash < <(python3 -c '
+          import json, sys
+          with open(sys.argv[1]) as manifest:
+              vendor = json.load(manifest)["vendor"]
+          print(vendor["rpmRepositoryUrl"], vendor["signingKey"]["url"], vendor["signingKey"]["sha256"])
+          ' "$manifest")
+          key=/tmp/protonvpn-fedora-45-public-key.asc
+          curl --fail --location --silent --show-error --output "$key" "$key_url"
+          printf '%s  %s\n' "$key_hash" "$key" | sha256sum --check --strict
+          rpmkeys --import "$key"
+          dnf install -y \
+            --repofrompath="proton-build,$repository" \
+            --setopt=proton-build.gpgcheck=1 \
+            --setopt="proton-build.gpgkey=file://$key" \
+            'python3-proton-core >= 0.5.0'
+
+      - name: Build and test Fedora 45 RPMs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          useradd --create-home ci-builder
+          chown -R ci-builder:ci-builder "$GITHUB_WORKSPACE"
+          runuser --user ci-builder -- env \
+            FEDORA45_VENDOR_KEY=/tmp/protonvpn-fedora-45-public-key.asc \
+            packaging/fedora/fedora45/build-rpms.sh "$GITHUB_WORKSPACE/fedora45-rpms"
+
+      - name: Upload verified unsigned binaries for signing
+        id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: fedora45-rpms-${{ github.run_attempt }}
+          path: fedora45-rpms/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  sign:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    container: fedora:45
+    timeout-minutes: 15
+    environment: fedora45-signing
+    steps:
+      - name: Install signing tools
+        run: dnf install -y cpio diffutils findutils git gnupg2 gzip rpm-sign tar
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Download the build from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: fedora45-rpms/
+          merge-multiple: true
+
+      - name: Sign, assemble and verify the bundle
+        env:
+          FEDORA45_SIGNING_SUBKEY: ${{ secrets.FEDORA45_SIGNING_SUBKEY }}
+          FEDORA45_SIGNING_PASSPHRASE: ${{ secrets.FEDORA45_SIGNING_PASSPHRASE }}
+        run: |
+          packaging/fedora/fedora45/sign-bundle.sh fedora45-rpms fedora45-bundle \
+            "$GITHUB_SHA" 60C38F37374C2B51BE7CA8CC698CE0575AED79AA
+
+      - name: Upload the signed install bundle
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: fedora45-signed-install-${{ github.sha }}-${{ github.run_attempt }}
+          path: fedora45-bundle/*-install.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
