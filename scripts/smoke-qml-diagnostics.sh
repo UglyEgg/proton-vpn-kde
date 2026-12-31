@@ -85,7 +85,12 @@ if [[ "$kirigami_version" == "6.29.0" && "$qt_version" == "6.11.1" ]]; then
 fi
 
 allow_kirigami_gradient_diagnostic=false
-if [[ "$kirigami_version" == "6.33.0" && "$qt_version" == "6.11.3" ]]; then
+allow_designer_service_diagnostics=false
+if [[ "$kirigami_version" == "6.33.0" && "$qt_version" == "6.12.1" ]]; then
+    allow_designer_service_diagnostics=true
+fi
+if [[ "$kirigami_version" == "6.33.0" && "$qt_version" == "6.11.3" ]] ||
+    $allow_designer_service_diagnostics; then
     allow_kirigami_gradient_diagnostic=true
 fi
 kirigami_gradient_header="QQmlExpression: Expression file:///usr/lib64/qt6/qml/org/kde/kirigami/controls/PageRow.qml:1061:25 depends on non-bindable properties:"
@@ -137,6 +142,14 @@ while IFS= read -r line; do
     # application QML/layout diagnostics.
     if [[ "$line" == "This plugin does not support propagateSizeHints()" ]]; then
         continue
+    fi
+    if $allow_designer_service_diagnostics; then
+        case "$line" in
+            'kf.service.sycoca: Service type not found: "application/x-designer"'|\
+            'kf.service.sycoca: Service type not found: "text/vnd.trolltech.linguist"')
+                continue
+                ;;
+        esac
     fi
     if $allow_isolated_framework_diagnostics; then
         case "$line" in
